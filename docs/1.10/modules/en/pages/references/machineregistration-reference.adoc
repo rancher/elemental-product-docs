@@ -1,6 +1,6 @@
 = MachineRegistration reference
 :description: Create a MachineRegistration resource to generate a registration URL and configure settings for nodes to register and start the onboarding process
-:revdate: 2026-06-24
+:revdate: 2026-12-28
 :page-revdate: {revdate}
 
 The MachineRegistration resource allows:
@@ -317,6 +317,7 @@ The loopdevice snapshotter will unpack new images on a ext4 filesystem, while th
 
 |===
 
+[#_config_elemental_reset]
 == `config.elemental.reset`
 
 Contains the reset configuration that would be applied via `elemental-register --reset`, when booted from the recovery partition and passed to https://github.com/rancher/elemental-toolkit/blob/main/docs/elemental_reset.md[`elemental reset`]
@@ -366,6 +367,15 @@ Supports the following values:
 | true
 | Reboot the system after reset
 |===
+
+[WARNING]
+====
+Formatting the `COS_PERSISTENT` partition destroys any data stored on the persistent folders.
+
+`enabled` is applied to a `MachineInventory` at registration; changing it later does not affect machines that are already registered. See [Operations that reset a machine](reset#operations-that-reset-a-machine).
+
+Check the xref:installation/installation.adoc#_deployed_partition_table[Partition Table] section for more information.
+====
 
 .Click here for details
 [%collapsible]
