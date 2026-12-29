@@ -15,7 +15,7 @@ image::reset-single-node-deletion.png[Delete a single node to reset it]
 
 [WARNING]
 ====
-With the default `reset-persistent: true` and `reset-oem: true`, this erases the machine's data, including its etcd data, and any local etcd snapshots owned by its `Machine` are removed with it.
+With the defaults `reset-persistent: true` and `reset-oem: true`, this erases the machine's data, including its etcd data, and any local etcd snapshots owned by its `Machine` are removed with it.
 ====
 
 [#_operations_that_reset_a_machine]
